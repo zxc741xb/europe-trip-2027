@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>2027 春季歐洲三城閨蜜之旅｜總覽・巴黎・巴塞隆納・羅馬・預算・行前準備</title>
   <style>
     :root {
@@ -634,6 +635,78 @@
       color: #fff;
     }
 
+    /* Password Lock Screen */
+    #auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #1f2d3d 0%, #3a4f66 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      padding: 32px 28px;
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+    .auth-icon {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+    .auth-card h2 {
+      font-size: 1.35rem;
+      color: #1f2d3d;
+      margin-bottom: 6px;
+    }
+    .auth-card p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .auth-input:focus {
+      border-color: #2b3a55;
+    }
+    .auth-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #2b3a55;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .auth-btn:hover {
+      background: #1f2d3d;
+    }
+    .auth-error {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
     @media (max-width: 600px) {
       .main-header h1 { font-size: 1.45rem; }
       .card { padding: 18px 16px; }
@@ -642,7 +715,19 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- Password Gate -->
+  <div id="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-icon">🔒</div>
+      <h2>2027 歐洲三城閨蜜之旅</h2>
+      <p>此行程包含班機與住宿資訊，請輸入專屬密碼瀏覽</p>
+      <input type="password" id="auth-pwd" class="auth-input" placeholder="請輸入密碼" onkeydown="if(event.key==='Enter') checkAuth()" />
+      <button class="auth-btn" onclick="checkAuth()">解鎖進入行程</button>
+      <div class="auth-error" id="auth-err"></div>
+    </div>
+  </div>
+
+  <div class="container" id="main-app" style="display:none;">
     <header class="main-header">
       <h1>✈️ 2027 春季歐洲三城閨蜜之旅</h1>
       <p>兩位女生（25、27歲）｜出發地＆返回地：馬爾他 (Malta)｜巴黎 ➔ 巴塞隆納 ➔ 羅馬</p>
@@ -1869,6 +1954,31 @@
   </div>
 
   <script>
+    // 0. Password Protection (預設密碼: 6773766，可直接修改下方 PASSCODE 引號內的文字)
+    const PASSCODE = "6773766";
+
+    function unlockApp() {
+      document.getElementById('auth-overlay').style.display = 'none';
+      document.getElementById('main-app').style.display = 'block';
+    }
+
+    function checkAuth() {
+      const input = document.getElementById('auth-pwd').value.trim();
+      const err = document.getElementById('auth-err');
+      if (input === PASSCODE) {
+        sessionStorage.setItem('trip_unlocked_2027', '1');
+        unlockApp();
+      } else {
+        err.textContent = '密碼錯誤，請再試一次！';
+        document.getElementById('auth-pwd').value = '';
+        document.getElementById('auth-pwd').focus();
+      }
+    }
+
+    if (sessionStorage.getItem('trip_unlocked_2027') === '1') {
+      unlockApp();
+    }
+
     // 1. Tab Switching
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(btn => {
