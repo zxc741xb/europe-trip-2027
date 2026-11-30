@@ -962,6 +962,37 @@
       margin-bottom: 0;
     }
 
+  
+    /* Consistent day-card header: title on its own row; summary pill left, expand button pinned right */
+    .card-header:has(.card-header-right) {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+    .card-header:has(.card-header-right) > .card-title {
+      width: 100%;
+    }
+    .card-header:has(.card-header-right) .card-header-right {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+    .card-header-right .theme-pill {
+      flex: 0 1 auto;
+      min-width: 0;
+      white-space: normal;
+      line-height: 1.4;
+    }
+    .card-header-right .btn-toggle-day {
+      flex: none;
+      margin-left: auto;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
