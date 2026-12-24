@@ -1,4 +1,3 @@
-# 在 Settings → Secrets and variables → Actions 新增 SUPABASE_URL、SUPABASE_KEY
 name: keep supabase awake
 on:
   schedule:
@@ -8,4 +7,5 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: curl --fail -s -H "apikey: ${{ secrets.SUPABASE_KEY }}" "${{ secrets.SUPABASE_URL }}/rest/v1/trip_state?select=key&limit=1"
+      - run: |
+          curl --fail -s -H "apikey: ${{ secrets.SUPABASE_KEY }}" "${{ secrets.SUPABASE_URL }}/rest/v1/trip_state?select=key&limit=1"
